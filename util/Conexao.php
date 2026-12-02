@@ -1,19 +1,19 @@
 <?php
 
-class Conexao
-{
+class Conexao {
 
     private static ?PDO $conexao = null;
 
-    public static function getConexao(): PDO
-    {
-
-        if (self::$conexao == null) {
+    public static function getConexao(): PDO {
+        
+        if(self::$conexao == null) {
+            //Criar a conexão
 
             $opcoes =
                 array(
                     //Define o charset da conexão
-                    PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8",
+                    //PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8",
+                    Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8",
                     //Define o tipo do erro como exceção
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     //Define o tipo do retorno das consultas
@@ -21,13 +21,14 @@ class Conexao
                 );
 
             self::$conexao = new PDO(
-                "mysql:host=localhost:3306;dbname=banco_clientes",
+                "mysql:host=localhost:3306;dbname=Jujutsu",
                 "root",
-                "bancodedados",
+                "",
                 $opcoes
             );
-        }
 
+        }    
+    
         return self::$conexao;
     }
 }

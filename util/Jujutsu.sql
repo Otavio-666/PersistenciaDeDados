@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS Jujutsu;
 use Jujutsu;
 
-CREATE TABLE personagens (
+CREATE TABLE Personagen (
     id INT AUTO_INCREMENT PRIMARY KEY,
     tipo VARCHAR(50) NOT NULL,
     nome VARCHAR(100) NOT NULL,

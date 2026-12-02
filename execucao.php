@@ -4,6 +4,7 @@ require_once 'modelo/UsuarioMaldicao.php';
 require_once 'modelo/EspiritoAmaldicoado.php';
 require_once 'modelo/Feiticeiro.php';
 require_once 'modelo/Personagem.php';
+require_once 'dao/PersonagemDAO.php';
 
 require_once("util/Conexao.php");
 
@@ -12,6 +13,7 @@ $conexao = Conexao::getConexao();
 print_r($conexao);
 exit;
 */
+
 $clienteDAO = new PersonagemDAO();
 
 do {
@@ -29,6 +31,9 @@ do {
 
     switch ($opcao) {
         case 1:
+
+            system("clear");
+            echo "Cadastro de Usuario de Maldição\n";
             $UsuarioMaldicao = new UsuarioMaldicao(
                 readline("Nome: "),
                 readline("Técnica Amaldiçoada: "),
@@ -44,9 +49,13 @@ do {
             );
 
             $clienteDAO->inserir($UsuarioMaldicao);
+            system("clear");
+            readline("Pressione Enter para continuar...");
             break;
 
         case 2:
+            system("clear");
+            echo "Cadastro de Espirito Amaldicoado\n";
             $EspiritoAmaldicoado = new EspiritoAmaldicoado(
                 readline("Nome: "),
                 readline("Técnica Amaldiçoada: "),
@@ -62,9 +71,13 @@ do {
             );
 
             $clienteDAO->inserir($EspiritoAmaldicoado);
+            system("clear");
+            readline("Pressione Enter para continuar...");
             break;
 
         case 3:
+            system("clear");
+            echo "Cadastro de Feiticeiro\n";
             $Feiticeiro = new Feiticeiro(
                 readline("Nome: "),
                 readline("Técnica Amaldiçoada: "),
@@ -80,9 +93,14 @@ do {
             );
 
             $clienteDAO->inserir($Feiticeiro);
+            system("clear");
+            readline("Pressione Enter para continuar...");
             break; 
 
-        case 4:
+        case 0:
+            system("clear");
+            echo "Saindo...\n";
+            exit;
         default:
             # code...
             break;
