@@ -42,6 +42,8 @@ do {
                 readline("Tática de Combate: "),
                 (int)readline("Histórico de Fugas: ")
             );
+
+            $clienteDAO->inserir($UsuarioMaldicao);
             break;
 
         case 2:
@@ -58,6 +60,8 @@ do {
                 (int)readline("Nível de Agressividade: "),
                 readline("Habilidade Inata: ")
             );
+
+            $clienteDAO->inserir($EspiritoAmaldicoado);
             break;
 
         case 3:
@@ -74,6 +78,8 @@ do {
                 readline("Ferramenta Amaldiçoada: "),
                 (int)readline("Missões Concluídas: ")
             );
+
+            $clienteDAO->inserir($Feiticeiro);
             break; 
 
         case 4:
