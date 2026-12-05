@@ -2,6 +2,7 @@
 
 abstract class Personagem{
 
+    protected int $id;
     protected string $nome;
     protected string $tecnicaAmaldicoada;
     protected string $grau;
@@ -19,6 +20,18 @@ abstract class Personagem{
     }
 
     abstract public function getTipo(): string;
+
+    public function __tostring(): string{
+        return "ID: " . $this->id . "\n" .
+        "Nome: " . $this->nome . "\n" .
+        "Técnica Amaldiçoada: " . $this->tecnicaAmaldicoada . "\n" .
+        "Grau: " . $this->grau . "\n" .
+        "Energia Amaldiçoada: " . $this->energiaAmaldicoada . "\n" .
+        "Expansão de Domínio: " . $this->expansaoDominio . "\n" .
+        "Afiliação: " . $this->afilicao . "\n" . 
+        "Tipo: " . $this->getTipo() . "\n";
+
+    }
 
     /**
      * Get the value of nome
@@ -162,5 +175,15 @@ abstract class Personagem{
         $this->afilicao = $afilicao;
 
         return $this;
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
     }
 }

@@ -23,6 +23,15 @@ class EspiritoAmaldicoado extends Personagem{
         return "Espírito Amaldiçoado";
     }
 
+    public function __tostring(): string{
+        return parent::__tostring() . "Tipo de Maldição: " . $this->tipoMaldicao . "\n" .
+        "Manifestação: " . $this->manifestacao . "\n" .
+        "Núcleo Ativo: " . ($this->nucleoAtivo ? "Sim" : "Não") . "\n" .
+        "Nível de Agressividade: " . $this->niveAgressividade . "\n" .
+        "Habilidade Inata: " . $this->habilidadeInata . "\n" .
+        "__________________________________________________________________\n";
+    }
+
     
 
     /**

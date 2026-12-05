@@ -14,7 +14,7 @@ print_r($conexao);
 exit;
 */
 
-$clienteDAO = new PersonagemDAO();
+$personagemDAO = new PersonagemDAO();
 
 do {
 
@@ -31,7 +31,6 @@ do {
 
     switch ($opcao) {
         case 1:
-
             system("clear");
             echo "Cadastro de Usuario de Maldição\n";
             $UsuarioMaldicao = new UsuarioMaldicao(
@@ -48,7 +47,7 @@ do {
                 (int)readline("Histórico de Fugas: ")
             );
 
-            $clienteDAO->inserir($UsuarioMaldicao);
+            $personagemDAO->inserir($UsuarioMaldicao);
             system("clear");
             readline("Pressione Enter para continuar...");
             break;
@@ -70,7 +69,7 @@ do {
                 readline("Habilidade Inata: ")
             );
 
-            $clienteDAO->inserir($EspiritoAmaldicoado);
+            $personagemDAO->inserir($EspiritoAmaldicoado);
             system("clear");
             readline("Pressione Enter para continuar...");
             break;
@@ -92,17 +91,61 @@ do {
                 (int)readline("Missões Concluídas: ")
             );
 
-            $clienteDAO->inserir($Feiticeiro);
+            $personagemDAO->inserir($Feiticeiro);
             system("clear");
             readline("Pressione Enter para continuar...");
             break; 
 
+        case 4:
+            system("clear");
+            echo "Listagem de Personagens\n";
+            $personagens = $personagemDAO->listar();
+            foreach ($personagens as $personagem) {
+                echo $personagem . "\n";
+            }
+            readline("Pressione Enter para continuar...");
+            break;
+        case 5:
+            system("clear");
+            echo "Busca de Personagem\n";
+            $id = (int) readline("Digite o ID do personagem a ser buscado: ");
+            $personagem = $personagemDAO->buscarPorId($id);
+
+            if($personagem != null) {
+                echo $personagem . "\n";
+            } else
+                echo "Cliente não econtrado!\n";
+
+            readline("Pressione Enter para continuar...");
+            system("clear");
+            break;
+
+        case 6:
+            system("clear");
+            echo "Exclusão de Personagem\n";
+            $id = (int) readline("Digite o ID do personagem a ser excluído: ");
+            $personagem = $personagemDAO->buscarPorId($id);
+
+            if($personagem != null) {
+
+                $personagemDAO->excluir($id);
+
+                echo "Cliente excluído com sucesso!\n";
+            
+            } else
+                echo "Cliente não econtrado!\n"; 
+
+            system("clear");
+            
+            break;
         case 0:
             system("clear");
             echo "Saindo...\n";
             exit;
         default:
-            # code...
+            echo "Opção inválida!\n";
+            readline("Pressione Enter para continuar...");
+            system("clear");
             break;
     }
 } while (true);

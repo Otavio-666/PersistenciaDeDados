@@ -23,6 +23,15 @@ class UsuarioMaldicao extends Personagem{
         return "Usuário de Maldição";
     }
 
+    public function __toString(): string{
+        return parent::__toString() . "Organização: " . $this->organizacao . "\n" .
+        "Recompensa por Cabeça: " . $this->recompensaCabeca . "\n" .
+        "Aliado Principal: " . $this->aliadoPrincipal . "\n" .
+        "Tática de Combate: " . $this->taticaCombate . "\n" .
+        "Histórico de Fugas: " . $this->historicoFugas . "\n" .
+        "__________________________________________________________________\n";
+    }
+
 
     /**
      * Get the value of organizacao

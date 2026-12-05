@@ -23,6 +23,15 @@ class Feiticeiro extends Personagem{
         return "Feiticeiro";
     }
 
+    public function __toString(): string{
+        return parent::__toString() . "Escola: " . $this->escola . "\n" .
+        "Domínio Simples: " . ($this->dominioSimples ? "Sim" : "Não") . "\n" .
+        "Energia Reversa: " . ($this->energiaReversa ? "Sim" : "Não") . "\n" .
+        "Ferramenta Amaldiçoada: " . $this->ferramentaAmaldicoada . "\n" .
+        "Missões Concluídas: " . $this->missoesConcluidas . "\n" . 
+        "__________________________________________________________________\n";
+    }
+
 
     /**
      * Get the value of escola
